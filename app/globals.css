@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #6b3f5b;
+  --brand-hover: #563247;
+  --brand-pressed: #432638;
+  --brand-soft: #f4edf2;
+  --sidebar-background: #211d22;
+  --background: #f7f5f2;
+  --card-background: #ffffff;
+  --foreground: #29242b;
+  --muted-foreground: #6f6872;
+  --border: #ded8d4;
+  --subtle-hover: #f0ebe8;
+}
+
+@theme inline {
+  --color-brand-50: var(--brand-soft);
+  --color-brand-100: #eadce5;
+  --color-brand-200: #d8bed0;
+  --color-brand-300: #c29bb2;
+  --color-brand-400: #a97994;
+  --color-brand-500: #81556f;
+  --color-brand-600: var(--brand-primary);
+  --color-brand-700: var(--brand-hover);
+  --color-brand-800: var(--brand-pressed);
+  --color-brand-900: #351d2c;
+  --color-brand-950: #25131f;
+
+  --color-slate-50: var(--background);
+  --color-slate-100: var(--subtle-hover);
+  --color-slate-200: var(--border);
+  --color-slate-300: #c9c1bd;
+  --color-slate-400: #9a929c;
+  --color-slate-500: var(--muted-foreground);
+  --color-slate-600: #5e5761;
+  --color-slate-700: #4b444d;
+  --color-slate-800: #363038;
+  --color-slate-900: var(--foreground);
+  --color-slate-950: var(--sidebar-background);
+
+  --color-background: var(--background);
+  --color-card: var(--card-background);
+  --color-foreground: var(--foreground);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--brand-soft);
+  color: var(--brand-pressed);
+}
+
+button.bg-brand-600:active,
+a.bg-brand-600:active {
+  background-color: var(--brand-pressed);
+}
+
+@page {
+  size: letter portrait;
+  margin: 0.5in;
+}
+
+@media print {
+  :root {
+    --brand-primary: #4f46e5;
+    --brand-hover: #4338ca;
+    --brand-pressed: #3730a3;
+    --brand-soft: #eef2ff;
+    --sidebar-background: #020617;
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --muted-foreground: #64748b;
+    --border: #e2e8f0;
+    --subtle-hover: #f1f5f9;
+    --color-brand-50: #eef2ff;
+    --color-brand-100: #e0e7ff;
+    --color-brand-200: #c7d2fe;
+    --color-brand-300: #a5b4fc;
+    --color-brand-400: #818cf8;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+    --color-brand-800: #3730a3;
+    --color-brand-900: #312e81;
+    --color-brand-950: #1e1b4b;
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cbd5e1;
+    --color-slate-400: #94a3b8;
+    --color-slate-500: #64748b;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1e293b;
+    --color-slate-900: #0f172a;
+    --color-slate-950: #020617;
+  }
+
+  html,
+  body {
+    min-width: 0;
+    min-height: 0;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .published-report-print-root,
+  .published-report-print-root * {
+    visibility: visible !important;
+  }
+
+  .published-report-print-root {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #0f172a;
+    background: #ffffff;
+    font-size: 10pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .published-report-screen-header {
+    display: none !important;
+  }
+
+  .published-report-print-header,
+  .published-report-print-footer {
+    display: block !important;
+  }
+
+  .published-report-print-header {
+    margin-bottom: 12pt;
+    padding-bottom: 10pt;
+    border-bottom: 1px solid #cbd5e1;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .published-report-print-root,
+  .published-report-print-root * {
+    box-shadow: none !important;
+  }
+
+  .published-report-print-root section {
+    overflow: visible !important;
+    border-color: #cbd5e1 !important;
+    border-radius: 4px !important;
+    background: #ffffff !important;
+  }
+
+  .published-report-print-root section > div:first-child,
+  .published-report-print-root h2,
+  .published-report-print-root h3,
+  .published-report-print-root h4,
+  .published-report-print-root h5 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .published-report-print-root li,
+  .published-report-print-root tr,
+  .published-report-print-root dl > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .published-report-print-root .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  .published-report-print-root .overflow-x-auto::-webkit-scrollbar {
+    display: none;
+  }
+
+  .published-report-print-root table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+  }
+
+  .published-report-print-root thead {
+    display: table-header-group;
+  }
+
+  .published-report-print-root th,
+  .published-report-print-root td {
+    min-width: 0 !important;
+    padding: 6pt !important;
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+    vertical-align: top;
+  }
+
+  .published-report-print-root table th:nth-child(1),
+  .published-report-print-root table td:nth-child(1) {
+    width: 22%;
+  }
+
+  .published-report-print-root table th:nth-child(2),
+  .published-report-print-root table td:nth-child(2) {
+    width: 9%;
+  }
+
+  .published-report-print-root table th:nth-child(3),
+  .published-report-print-root table td:nth-child(3) {
+    width: 10%;
+  }
+
+  .published-report-print-root table th:nth-child(4),
+  .published-report-print-root table td:nth-child(4) {
+    width: 12%;
+  }
+
+  .published-report-print-root table th:nth-child(5),
+  .published-report-print-root table td:nth-child(5) {
+    width: 13%;
+  }
+
+  .published-report-print-root table th:nth-child(6),
+  .published-report-print-root table td:nth-child(6) {
+    width: 34%;
+  }
+
+  .published-report-print-footer {
+    margin-top: 12pt;
+    padding-top: 7pt;
+    border-top: 1px solid #cbd5e1;
+    color: #475569;
+    font-size: 8.5pt;
+  }
+
+  .published-report-print-footer span {
+    display: block;
+  }
+}
